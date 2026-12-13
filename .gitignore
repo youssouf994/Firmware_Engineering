@@ -1,2 +1,5 @@
-.dino*
-/dino
+dino/
+video_rec/
+mqSensor_lowLevel/
+.vscode/
+arduino_secrets.h

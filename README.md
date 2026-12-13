@@ -24,8 +24,9 @@ Suggested reading order, from easiest to most advanced:
 | 2 | [`blinkLedFreeRtos`](../../tree/blinkLedFreeRtos) | Refined version of the same blink experiment | Beginner |
 | 3 | [`matrix_game_freeRTOS`](../../tree/matrix_game_freeRTOS) | Class-based application animating the 12x8 LED matrix with one task and a shared frame buffer | Advanced |
 | 4 | [`matrix_game_multi_task`](../../tree/matrix_game_multi_task) | Several tasks writing different parts of the same frame, plus a dedicated task that refreshes the display | Advanced |
+| 5 | [`mq2_multiTask`](../../tree/mq2_multiTask) | MQ2 gas sensor read through a register-level driver (PFS, ADC14, GPIO); a sensor task and a printer task connected by a FreeRTOS queue | Advanced |
 
-Each project has its own `README.md` with a detailed explanation. Projects 3 and 4 are the in-depth ones: they describe the architecture, the data flow, the scheduling and the known limitations of the code.
+Each project has its own `README.md` with a detailed explanation. Projects 3, 4 and 5 are the in-depth ones: they describe the architecture, the data flow, the scheduling and the known limitations of the code.
 
 ## How the repository is organized
 
@@ -38,6 +39,7 @@ Every project lives in its **own branch**, named after the project, and contains
 | `blinkLedFreeRtos` | The `blinkLedFreeRtos` project |
 | `matrix_game_freeRTOS` | The `matrix_game_freeRTOS` project |
 | `matrix_game_multi_task` | The `matrix_game_multi_task` project |
+| `mq2_multiTask` | The `mq2_multiTask` project |
 
 If a project folder is missing from `main`, it has not been merged yet: check out its branch.
 
@@ -63,6 +65,7 @@ If a project folder is missing from `main`, it has not been merged yet: check ou
 - **Libraries:**
   - `Arduino_FreeRTOS` (Library Manager)
   - `Arduino_LED_Matrix` (bundled with the UNO R4 core)
+- **Sensors:** MQ2 gas sensor module (for `mq2_multiTask`)
 
 ## Concepts covered
 
@@ -77,6 +80,10 @@ If a project folder is missing from `main`, it has not been merged yet: check ou
 - Wrapping RTOS setup inside a C++ class
 - Driving the UNO R4 LED matrix with 96-bit frames stored as `uint32_t[3]`
 - Setting single bits with `|=` and `1UL << n`
+- FreeRTOS queues (`xQueueCreate`, `xQueueSend`, `xQueueReceive`) instead of shared buffers
+- Fixed-period tasks with `vTaskDelayUntil`, and event-driven tasks that block on a queue
+- Register-level drivers on the RA4M1: pin function select (PFS), ADC14, GPIO input
+- Hardware ownership: one peripheral, one task
 
 ## Roadmap
 
